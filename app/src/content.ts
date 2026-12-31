@@ -72,13 +72,13 @@ export const achievements: { figure: string; source: string; text: string; href:
   {
     figure: 'End to end',
     source: 'Assora AI, today',
-    text: 'Own client projects from scoping and strategy through to delivery and weekly use.',
+    text: 'Own client projects from scoping meetings and strategy to tools in weekly use.',
     href: '#experience',
   },
   {
-    figure: '2× productivity',
+    figure: 'In live operation',
     source: 'Siemens Mobility, 2025 – 2026',
-    text: 'Automation in C++ and Python replaced manual parameter entry in railway interlocking engineering.',
+    text: 'Designed safety-critical interlocking software now running in a major train station in Switzerland.',
     href: '#experience',
   },
   {
@@ -103,15 +103,15 @@ export const roles: Role[] = [
     points: [
       {
         lead: 'End-to-end ownership',
-        text: 'Scope the problem in client meetings, define the strategy, then build and deliver the solution.',
+        text: 'Own client projects end to end, from scoping meetings and strategy to tools in weekly use.',
+      },
+      {
+        lead: 'Forecasting and pricing',
+        text: 'Built the machine learning forecasting model behind weekly stockout and reorder warnings, and defined the pricing strategy.',
       },
       {
         lead: 'Product data model',
-        text: 'Turned a client’s poor data on tens of thousands of products into a data model for product matching.',
-      },
-      {
-        lead: 'Forecasting in weekly use',
-        text: 'Put a machine learning demand forecast into weekly use, warning clients before stockouts, together with listing, delisting and pricing recommendations.',
+        text: 'Designed the data model that made a client’s poor data on tens of thousands of products usable for matching.',
       },
       {
         lead: 'AI agents and analytics',
@@ -125,20 +125,16 @@ export const roles: Role[] = [
     company: 'Siemens Mobility',
     points: [
       {
-        lead: 'Doubled productivity',
-        text: 'Automation in C++ and Python replaced interlocking parameters that were set by hand in Excel from PDFs.',
+        lead: 'Software in live operation',
+        text: 'Designed safety-critical interlocking software now running in a major train station in Switzerland.',
       },
       {
-        lead: 'Plugins for Siemens engineers',
-        text: 'Built C++/Qt plugins that engineers used to export interlocking designs for detailed engineering.',
+        lead: 'Full engineering cycle',
+        text: 'Covered specification, testing, validation and troubleshooting, and set up CI/CD pipelines and AI agent workflows.',
       },
       {
-        lead: 'Safety-critical systems',
-        text: 'Engineered train interlocking, from specification to testing, validation and troubleshooting.',
-      },
-      {
-        lead: 'CI/CD and AI adoption',
-        text: 'Implemented CI/CD pipelines and brought AI tools and AI agents into the engineering workflow.',
+        lead: 'Automation for Siemens engineers',
+        text: 'Replaced manual, error-prone work with Python automation and C++/Qt plugins used by Siemens engineers.',
       },
     ],
   },
@@ -148,8 +144,12 @@ export const roles: Role[] = [
     company: 'getAbstract AG',
     points: [
       {
-        lead: 'Full-stack integration',
-        text: 'Built an integration with APIs and backend automation that delivers summaries to an e‑ink reader.',
+        lead: 'Wi-Fi e‑ink reader prototype',
+        text: 'Built the prototype end to end: C++ on an ESP32, server API, database and web admin tool.',
+      },
+      {
+        lead: 'From device to admin tool',
+        text: 'The reader fetches summaries over Wi-Fi, shows them on its e‑ink screen and sleeps between updates. The admin tool sets what each screen shows and how often.',
       },
     ],
   },
@@ -567,9 +567,9 @@ export const degrees: Degree[] = [
 ];
 
 export const skills: { area: string; items: string }[] = [
-  { area: 'Client delivery', items: 'Requirements analysis, solution design, stakeholder management, technical delivery, team leadership' },
-  { area: 'Software', items: 'C++, Python, SQL, MATLAB, LabVIEW, Qt, Linux, Git, Docker, CI/CD' },
-  { area: 'Robotics', items: 'ROS, ROS2, Gazebo, Simulink, OpenCV, modelling and simulation, control theory, MPC, state estimation, path planning' },
-  { area: 'AI', items: 'Deep learning, PyTorch, imitation learning, computer vision, AI agents' },
+  { area: 'Delivery', items: 'Requirements scoping, testing and validation, client and project management, team leadership' },
+  { area: 'Software', items: 'C++, Python, SQL, MATLAB, LabVIEW, Qt, Linux, Git, Docker, CI/CD, HTTP APIs, ESP32' },
+  { area: 'Robotics', items: 'ROS, ROS2, Gazebo, Simulink, OpenCV, CAN bus, system identification, control theory, MPC, state estimation, path planning' },
+  { area: 'AI', items: 'Deep learning, PyTorch, imitation learning, reinforcement learning, computer vision, AI agents' },
   { area: 'Languages', items: 'English and German (native), Spanish and French (C1), Chinese (beginner)' },
 ];
