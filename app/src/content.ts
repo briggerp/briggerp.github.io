@@ -63,7 +63,7 @@ export const profile = {
   headline: 'I take AI and robotics from open problem to working system.',
   summary:
     'Robotics engineer with an MSc from ETH Zurich, now delivering AI directly to clients as a Forward Deployed Engineer. I led the team behind an award-winning flying robot arm and ran a learned control policy on physical hardware with ROS2.',
-  linkedin: 'https://www.linkedin.com/in/philippe-brigger-13a69a1b6',
+  linkedin: 'https://www.linkedin.com/in/philippe-brigger',
   github: 'https://github.com/briggerp',
 };
 
@@ -78,7 +78,7 @@ export const achievements: { figure: string; source: string; text: string; href:
   {
     figure: 'In live operation',
     source: 'Siemens Mobility, 2025 – 2026',
-    text: 'Designed safety-critical interlocking software now running in a major train station in Switzerland.',
+    text: 'Designed safety-critical interlocking software now running in a major Swiss train station.',
     href: '#experience',
   },
   {
@@ -126,7 +126,7 @@ export const roles: Role[] = [
     points: [
       {
         lead: 'Software in live operation',
-        text: 'Designed safety-critical interlocking software now running in a major train station in Switzerland.',
+        text: 'Designed safety-critical interlocking software now running in a major Swiss train station.',
       },
       {
         lead: 'Full engineering cycle',
