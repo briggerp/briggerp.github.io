@@ -160,7 +160,7 @@ export const roles: Role[] = [
     points: [
       {
         lead: 'CAD-to-simulation workflow',
-        text: 'Built a workflow that takes pipeline inspection robots from SolidWorks into simulation with MSC ADAMS and Simulink.',
+        text: 'Built a simulation workflow for pipeline inspection robots, from SolidWorks CAD to MSC ADAMS and Simulink.',
       },
     ],
   },
