@@ -60,9 +60,9 @@ const media = (file: string) => `/resources/media/${file}`;
 
 export const profile = {
   name: 'Philippe Brigger',
-  headline: 'I take AI and robotics from open problem to working system.',
+  headline: 'I build software for real robots and deliver AI to clients.',
   summary:
-    'Robotics engineer with an MSc from ETH Zurich, now delivering AI directly to clients as a Forward Deployed Engineer. I led the team behind an award-winning flying robot arm and ran a learned control policy on physical hardware with ROS2.',
+    'Robotics engineer with an MSc from ETH Zurich, now a Forward Deployed Engineer at Assora AI. I led the team behind an award-winning flying robot arm and ran a learned control policy on physical hardware with ROS2.',
   linkedin: 'https://www.linkedin.com/in/philippe-brigger',
   github: 'https://github.com/briggerp',
 };
@@ -72,19 +72,19 @@ export const achievements: { figure: string; source: string; text: string; href:
   {
     figure: 'End to end',
     source: 'Assora AI, today',
-    text: 'Own client projects from scoping meetings and strategy to tools in weekly use.',
+    text: 'I run projects for two clients, from the first scoping meeting to tools in weekly use.',
     href: '#experience',
   },
   {
     figure: 'In live operation',
     source: 'Siemens Mobility, 2025 – 2026',
-    text: 'Designed safety-critical interlocking software now running in a major Swiss train station.',
+    text: 'Designed safety-critical interlocking logic for station-specific situations, now running in a major Swiss train station.',
     href: '#experience',
   },
   {
     figure: 'Best Paper',
     source: 'ICUAS 2023',
-    text: 'Led the eight-person team that built a flying robot arm able to grasp in flight.',
+    text: 'Led an eight-person team from concept to a flying robot arm that grasps in flight.',
     href: '/projects/griffin/',
   },
   {
@@ -97,13 +97,13 @@ export const achievements: { figure: string; source: string; text: string; href:
 
 export const roles: Role[] = [
   {
-    period: '2026 – Present',
+    period: 'Jun 2026 – Present',
     title: 'Forward Deployed Engineer',
     company: 'Assora AI',
     points: [
       {
         lead: 'End-to-end ownership',
-        text: 'Own client projects end to end, from scoping meetings and strategy to tools in weekly use.',
+        text: 'Run projects for two clients end to end, from the first scoping meeting to tools in weekly use.',
       },
       {
         lead: 'Forecasting and pricing',
@@ -120,13 +120,13 @@ export const roles: Role[] = [
     ],
   },
   {
-    period: '2025 – 2026',
+    period: 'Apr 2025 – May 2026',
     title: 'Solution Engineer, Digital Interlocking',
     company: 'Siemens Mobility',
     points: [
       {
         lead: 'Software in live operation',
-        text: 'Designed safety-critical interlocking software now running in a major Swiss train station.',
+        text: 'Designed safety-critical interlocking logic for station-specific situations, now running in a major Swiss train station.',
       },
       {
         lead: 'Full engineering cycle',
@@ -139,7 +139,7 @@ export const roles: Role[] = [
     ],
   },
   {
-    period: '2024',
+    period: 'Dec 2024 – Feb 2025',
     title: 'Software Engineer Intern',
     company: 'getAbstract AG',
     points: [
@@ -154,13 +154,13 @@ export const roles: Role[] = [
     ],
   },
   {
-    period: '2021',
+    period: 'Sep 2021 – Dec 2021',
     title: 'Robotics Intern',
     company: 'ROSEN Technology AG',
     points: [
       {
         lead: 'CAD-to-simulation workflow',
-        text: 'Built a workflow that takes pipeline inspection robots from SolidWorks into simulation with MSC ADAMS and Simulink.',
+        text: 'Built a simulation workflow for pipeline inspection robots, from SolidWorks CAD to MSC ADAMS and Simulink.',
       },
     ],
   },
@@ -180,7 +180,7 @@ export const otherRoles: OtherRole[] = [
     text: 'Planned helicopter missions and coordinated with pilots by radio in Aviation English.',
   },
   {
-    period: '2014 – 2022',
+    period: '2014 – 2024',
     title: 'Tennis Teacher',
     company: 'fb Tennisschule',
     text: 'Coached juniors, organised summer camps and ran a racket stringing service.',
@@ -197,11 +197,11 @@ export const projects: Project[] = [
   {
     slug: 'griffin',
     title: 'Griffin aerial manipulator',
-    year: '2021',
+    year: '2020 – 2023',
     context: 'ETH Zurich, Autonomous Systems Lab',
     summary:
-      'A flying robot arm that hovers in any orientation and can grasp objects in flight. I led the eight-person team that built it within a year, modelled the robot, tuned its motors and worked on its flight controller in C++ and ROS. The resulting paper won the Best Paper Award at ICUAS 2023.',
-    role: 'Team lead, system modelling, flight control, motor tuning, grasp planning',
+      'I led an eight-person team from concept to a flying robot arm that hovers in any orientation and grasps objects in flight. I derived its control allocation, measured the thrust curves of its motors and tuned its flight controller. The resulting paper won the Best Paper Award at ICUAS 2023.',
+    role: 'Team lead, system modelling, control allocation, controller tuning, grasp planning',
     stack: 'C++, Python, ROS, OpenCV, Gazebo, CAD',
     image: {
       src: media('griffin-studio.webp'),
@@ -214,15 +214,19 @@ export const projects: Project[] = [
       },
       {
         heading: 'My contribution',
-        text: 'I led the team and the project, including strategy, pitches and fundraising. On the technical side, I built the system model of the flying platform, mapped forces and torques on the real robot, tuned the motors and worked with the team on the PID flight controller in C++ and ROS.',
+        text: 'I led the team from concept to flying prototype, including strategy, pitches and fundraising. On the technical side, I modelled the flying platform and derived its control allocation, which turns the required forces and torques into rotor thrusts and tilt angles. I also measured the thrust curves of the real motors, up to about 20 N.',
       },
       {
-        heading: 'Debugging the real robot',
-        text: 'The first flight ended in a crash, which we traced to IMU latency that had not been modelled correctly. On later flights the electronic speed controllers overheated. We solved this by cooling them with the airflow of the robot itself.',
+        heading: 'Tuning the flight controller',
+        text: 'I tuned the PID flight controller, which runs in C++ and ROS. In tethered test flights in May 2021, the robot settled about 20 cm too high. With the integral term added, it held its height to within about 2 cm.',
+      },
+      {
+        heading: 'Results in flight',
+        text: 'In flight tests, the robot hovered to within ±7 cm, and its arm reduced the remaining position error to ±1 cm. It picked up and placed a 500 g cylinder in flight, with the gripper pointing down and sideways.',
       },
       {
         heading: 'Object detection and grasp planning',
-        text: 'My bachelor’s thesis, co-authored with Martin Inauen, made the robot more autonomous. A colour camera detects an object of known shape and colour, a depth sensor provides its orientation and the best grasp point, and the robot plans its approach and grasp. We implemented detection and planning in C++ with OpenCV and ROS, and tested the pipeline in Gazebo.',
+        text: 'My bachelor’s thesis, co-authored with Martin Inauen, made the robot more autonomous. A colour camera detects an object of known shape and colour, a depth sensor provides its orientation and the best grasp point, and the robot plans its approach and grasp. We implemented detection and planning in C++ with OpenCV and ROS. In Gazebo simulation, the side grasp point was accurate to about 2 mm across the gripper opening, and to about 2 cm with position noise modelled on real flights.',
       },
       {
         heading: 'Publication',
@@ -247,7 +251,7 @@ export const projects: Project[] = [
     year: '2023',
     context: 'ETH Zurich, Institute for Dynamic Systems and Control',
     summary:
-      'I trained a neural network to imitate the model predictive controller (MPC) of a physical BRIO labyrinth. It reduces the computing time per control input from 46 ms to 1 ms, about 46 times faster, with similar average coverage of the maze (64% against 62%).',
+      'I trained a neural network to replace a model predictive controller (MPC) on a physical BRIO labyrinth. It computes each command in 1 ms (± 0.1) instead of 46 ms (± 32), with similar average progress through the maze (64% against 62%).',
     role: 'Semester project',
     stack: 'PyTorch, Python, ROS2',
     image: {
@@ -257,15 +261,19 @@ export const projects: Project[] = [
     sections: [
       {
         heading: 'Challenge',
-        text: 'Two motors tilt the board while a camera tracks the ball. A model predictive controller (MPC), built by a fellow student, can plan a path around the holes, but it needs 46 ms on average for each control input. The camera delivers a new image every 18 ms.',
+        text: 'Two motors tilt the board while a camera tracks the ball. A model predictive controller (MPC), built by a fellow student, can plan a path around the holes, but it needs 46 ms on average for each control input. The camera delivers a new image every 18 ms.',
       },
       {
         heading: 'My contribution',
-        text: 'I trained a neural network in PyTorch to imitate the MPC. In the online pipeline, the network played on the physical board and the MPC labelled each situation with its own control input. In the offline pipeline, I trained on an augmented dataset from a successful run. The final policy combines both as a mixture of experts.',
+        text: 'I trained a neural network in PyTorch to imitate the MPC in two ways. Online, the network played on the physical board and the MPC labelled each situation with its own control input, as in the DAgger method. Offline, I expanded one successful MPC run into 960,700 training samples and labelled them with the MPC.',
+      },
+      {
+        heading: 'Fixing the weak spot',
+        text: 'The ball often fell in one area of the board. I trained a separate network on data from that area only, which made the controller more reliable there. The final policy is a mixture of experts that uses different networks in different areas.',
       },
       {
         heading: 'Results',
-        text: 'The network needs 1 ms per control input, about 46 times faster than the MPC. Over fifteen runs on the physical game, its average progress through the labyrinth was similar. It completed the whole labyrinth in 13% of runs, against 20% for the MPC.',
+        text: 'The network computes each control input in 1 ms, well within the 18 ms between camera images. Its timing is also steadier: it varies by ± 0.1 ms, against ± 32 ms for the MPC. Over 15 runs each on the physical game, the network got through 64% of the labyrinth on average, against 62% for the MPC. It completed the whole labyrinth in 2 runs, and the MPC in 3.',
       },
     ],
     comparisons: {
@@ -279,7 +287,7 @@ export const projects: Project[] = [
           ],
         },
         {
-          title: 'Labyrinth completed, on average',
+          title: 'Average progress through the labyrinth',
           unit: '%',
           bars: [
             { label: 'MPC', value: 61.5 },
@@ -304,7 +312,7 @@ export const projects: Project[] = [
     year: '2024',
     context: 'ETH Zurich, Automatic Control Laboratory',
     summary:
-      'I developed a data-driven traffic light controller that adapts to current traffic. In simulated weekday traffic, it cut the average trip time by 60%, from 25 to 10 minutes.',
+      'I developed a data-driven traffic light controller that adapts to current traffic. In simulation, it cut the average weekday trip time by 60% against fixed light cycles, from 25 to 10 minutes.',
     role: 'Master’s thesis',
     stack: 'Python, MATLAB, DeePC, clustering',
     sections: [
@@ -374,8 +382,8 @@ export const projects: Project[] = [
     year: '2022',
     context: 'National University of Singapore',
     summary:
-      'In a team of four, I built path planning and motion control that took a real TurtleBot3 through a maze to all of its goals. For a simulated drone, we fused five sensors in an extended Kalman filter.',
-    role: 'Team of four',
+      'I implemented two C++ parts in a team of four: the path planning that helped a real TurtleBot3 reach all of its goals in a maze, and the extended Kalman filter that estimates a simulated drone’s position from five sensors.',
+    role: 'Path planning and state estimation, in a team of four',
     stack: 'C++, ROS',
     image: {
       src: media('turtlebot.jpg'),
@@ -383,12 +391,20 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: 'TurtleBot3',
-        text: 'We replaced the supplied Dijkstra planner with Theta*, which finds more direct routes. A controller that drives both forwards and backwards then follows smooth spline trajectories. In the lab, the real TurtleBot3 reached all of its goals.',
+        heading: 'Path planning',
+        text: 'I replaced the supplied Dijkstra planner with Theta*, which takes more direct routes by checking for a clear line of sight. I also added backwards planning: if drift in the map places the goal in a blocked area, the planner starts from the goal instead, so the robot still gets a valid path.',
       },
       {
-        heading: 'Simulated drone',
-        text: 'In the second project, we built the state machine, trajectories and PID control for a simulated Hector drone. An extended Kalman filter fuses its IMU, GPS, compass, barometer and sonar into one position estimate. We also found and corrected the errors that made the estimates diverge.',
+        heading: 'Motion control and lab test',
+        text: 'As a team, we built a controller that drives both forwards and backwards and follows smooth spline trajectories. In the lab, the real TurtleBot3 reached all of its goals.',
+      },
+      {
+        heading: 'Drone state estimation',
+        text: 'I built the extended Kalman filter for a simulated Hector drone. The IMU drives the prediction of position and heading, and GPS, compass, barometer and sonar correct it. I corrected the measurement model that made the barometer bias estimate diverge. Adding the sonar cut the mean squared height error by about 90%, from 0.257 to 0.0243 m².',
+      },
+      {
+        heading: 'Drone flight control',
+        text: 'As a team, we built the state machine, trajectories and PID control. In simulation, the drone flies to the moving TurtleBot, on to its final goal and back to the start.',
       },
     ],
     videos: [
@@ -437,7 +453,7 @@ export const degrees: Degree[] = [
           },
           {
             title: 'Semester project: robotic labyrinth game',
-            topics: 'Imitation learning in PyTorch that makes control of the physical game 46 times faster.',
+            topics: 'Imitation learning in PyTorch that cuts the computing time per control input from 46 ms to 1 ms on the physical game.',
             links: [
               { label: 'Project page', href: '/projects/labyrinth/' },
               { label: 'Report', href: doc('Semester_Project_Brio_Labyrinth.pdf') },
@@ -503,7 +519,7 @@ export const degrees: Degree[] = [
           {
             title: 'Autonomous Robot Systems',
             topics: 'State estimation, control theory, path planning and robot dynamics, in C++ and ROS.',
-            work: 'Two team projects, on a TurtleBot3 and a simulated drone.',
+            work: 'In a team of four, implemented the path planning for a TurtleBot3 and the extended Kalman filter for a simulated drone.',
             links: [{ label: 'TurtleBot3 and drone project', href: '/projects/turtlebot/' }],
           },
           {
@@ -543,7 +559,7 @@ export const degrees: Degree[] = [
           },
           {
             title: 'Focus project: Griffin aerial manipulator',
-            topics: 'Team lead for one year, from strategy and fundraising to system modelling and flight control.',
+            topics: 'Team lead, from strategy and fundraising to system modelling and control allocation.',
             links: [
               { label: 'Project page', href: '/projects/griffin/' },
               { label: 'Best Paper certificate', href: doc('Best_Paper_Award_Certificate.pdf') },
@@ -567,9 +583,11 @@ export const degrees: Degree[] = [
 ];
 
 export const skills: { area: string; items: string }[] = [
+  { area: 'Robotics', items: 'ROS, ROS2, Gazebo, sensor fusion (EKF), path planning, grasp planning, system identification' },
+  { area: 'Control', items: 'PID, MPC, admittance control, MATLAB/Simulink' },
+  { area: 'Hardware', items: 'CAN bus, ESP32, LabVIEW' },
+  { area: 'Software', items: 'C++, Python, SQL, Qt, Linux, Git, Docker, CI/CD' },
+  { area: 'AI', items: 'PyTorch, imitation learning, computer vision (OpenCV), reinforcement learning (coursework), AI agents' },
   { area: 'Delivery', items: 'Requirements scoping, testing and validation, client and project management, team leadership' },
-  { area: 'Software', items: 'C++, Python, SQL, MATLAB, LabVIEW, Qt, Linux, Git, Docker, CI/CD, HTTP APIs, ESP32' },
-  { area: 'Robotics', items: 'ROS, ROS2, Gazebo, Simulink, OpenCV, CAN bus, system identification, control theory, MPC, state estimation, path planning' },
-  { area: 'AI', items: 'Deep learning, PyTorch, imitation learning, reinforcement learning, computer vision, AI agents' },
   { area: 'Languages', items: 'English and German (native), Spanish and French (C1), Chinese (beginner)' },
 ];
