@@ -84,7 +84,7 @@ export const achievements: { figure: string; source: string; text: string; href:
   {
     figure: 'Best Paper',
     source: 'ICUAS 2023',
-    text: 'Led the eight-person team that built a flying robot arm able to grasp in flight.',
+    text: 'Led an eight-person team from concept to a flying robot arm that grasps in flight.',
     href: '/projects/griffin/',
   },
   {
@@ -197,11 +197,11 @@ export const projects: Project[] = [
   {
     slug: 'griffin',
     title: 'Griffin aerial manipulator',
-    year: '2021',
+    year: '2020 – 2023',
     context: 'ETH Zurich, Autonomous Systems Lab',
     summary:
-      'A flying robot arm that hovers in any orientation and can grasp objects in flight. I led the eight-person team that built it within a year, modelled the robot, worked out its control allocation and measured the thrust curves of its motors. The resulting paper won the Best Paper Award at ICUAS 2023.',
-    role: 'Team lead, system modelling, control allocation, motor tests, grasp planning',
+      'I led an eight-person team from concept to a flying robot arm that hovers in any orientation and grasps objects in flight. I derived its control allocation, measured the thrust curves of its motors and tuned its flight controller. The resulting paper won the Best Paper Award at ICUAS 2023.',
+    role: 'Team lead, system modelling, control allocation, controller tuning, grasp planning',
     stack: 'C++, Python, ROS, OpenCV, Gazebo, CAD',
     image: {
       src: media('griffin-studio.webp'),
@@ -210,19 +210,23 @@ export const projects: Project[] = [
     sections: [
       {
         heading: 'The robot',
-        text: 'Most drones have to tilt to move sideways. Griffin’s tiltable propeller pairs let it fly in any pose, so it can approach an object from any direction. A parallel robot arm with adaptive fingers corrects the small position errors of the flying base while it grasps. The robot hovers for about 10 minutes.',
+        text: 'Most drones have to tilt to move sideways. Griffin’s tiltable propeller pairs let it fly in any pose, so it can approach an object from any direction. A parallel robot arm with adaptive fingers corrects the small position errors of the flying base while it grasps.',
       },
       {
         heading: 'My contribution',
-        text: 'I led the team and the project, including strategy, pitches and fundraising. On the technical side, I built the system model of the flying platform and worked out its control allocation, which translates the forces and torques the controller asks for into commands for the propellers. I measured the thrust curves of the motors, tuned them, and worked with the team on the PID flight controller in C++ and ROS.',
+        text: 'I led the team from concept to flying prototype, including strategy, pitches and fundraising. On the technical side, I modelled the flying platform and derived its control allocation, which turns the required forces and torques into rotor thrusts and tilt angles. I also measured the thrust curves of the real motors, up to about 20 N.',
       },
       {
-        heading: 'Debugging the real robot',
-        text: 'The first flight ended in a crash, which we traced to IMU latency that had not been modelled correctly. On later flights the electronic speed controllers overheated. We solved this by cooling them with the airflow of the robot itself.',
+        heading: 'Tuning the flight controller',
+        text: 'I tuned the PID flight controller, which runs in C++ and ROS. In tethered test flights in May 2021, the robot settled about 20 cm too high. With the integral term added, it held its height to within about 2 cm.',
+      },
+      {
+        heading: 'Results in flight',
+        text: 'In flight tests, the robot hovered to within ±7 cm, and its arm reduced the remaining position error to ±1 cm. It picked up and placed a 500 g cylinder in flight, with the gripper pointing down and sideways.',
       },
       {
         heading: 'Object detection and grasp planning',
-        text: 'My bachelor’s thesis, co-authored with Martin Inauen, made the robot more autonomous. A colour camera detects an object of known shape and colour, a depth sensor provides its orientation and the best grasp point, and the robot plans its approach and grasp. We implemented detection and planning in C++ with OpenCV and ROS, and tested the pipeline in Gazebo.',
+        text: 'My bachelor’s thesis, co-authored with Martin Inauen, made the robot more autonomous. A colour camera detects an object of known shape and colour, a depth sensor provides its orientation and the best grasp point, and the robot plans its approach and grasp. We implemented detection and planning in C++ with OpenCV and ROS. In Gazebo simulation, the side grasp point was accurate to about 2 mm across the gripper opening, and to about 2 cm with position noise modelled on real flights.',
       },
       {
         heading: 'Publication',
@@ -247,7 +251,7 @@ export const projects: Project[] = [
     year: '2023',
     context: 'ETH Zurich, Institute for Dynamic Systems and Control',
     summary:
-      'I trained a neural network to replace a model predictive controller (MPC) on a physical BRIO labyrinth. It computes each command in 1 ms instead of 46 ms, with similar average progress through the maze (64% against 62%).',
+      'I trained a neural network to replace a model predictive controller (MPC) on a physical BRIO labyrinth. It computes each command in 1 ms (± 0.1) instead of 46 ms (± 32), with similar average progress through the maze (64% against 62%).',
     role: 'Semester project',
     stack: 'PyTorch, Python, ROS2',
     image: {
@@ -257,15 +261,19 @@ export const projects: Project[] = [
     sections: [
       {
         heading: 'Challenge',
-        text: 'Two motors tilt the board while a camera tracks the ball. A model predictive controller (MPC), built by a fellow student, can plan a path around the holes, but it needs 46 ms on average for each control input. The camera delivers a new image every 18 ms.',
+        text: 'Two motors tilt the board while a camera tracks the ball. A model predictive controller (MPC), built by a fellow student, can plan a path around the holes, but it needs 46 ms on average for each control input. The camera delivers a new image every 18 ms.',
       },
       {
         heading: 'My contribution',
-        text: 'I trained a neural network in PyTorch to imitate the MPC. In the online pipeline, the network played on the physical board and the MPC labelled each situation with its own control input. In the offline pipeline, I trained on an augmented dataset from a successful run. The final policy combines both as a mixture of experts.',
+        text: 'I trained a neural network in PyTorch to imitate the MPC in two ways. Online, the network played on the physical board and the MPC labelled each situation with its own control input, as in the DAgger method. Offline, I expanded one successful MPC run into 960,700 training samples and labelled them with the MPC.',
+      },
+      {
+        heading: 'Fixing the weak spot',
+        text: 'The ball often fell in one area of the board. I trained a separate network on data from that area only, which made the controller more reliable there. The final policy is a mixture of experts that uses different networks in different areas.',
       },
       {
         heading: 'Results',
-        text: 'The network computes each control input in 1 ms, well within the 18 ms between camera images. The MPC needs 46 ms on average. Over 15 runs each on the physical game, the network got through 64% of the labyrinth on average, against 62% for the MPC. It completed the whole labyrinth in 2 runs, and the MPC in 3.',
+        text: 'The network computes each control input in 1 ms, well within the 18 ms between camera images. Its timing is also steadier: it varies by ± 0.1 ms, against ± 32 ms for the MPC. Over 15 runs each on the physical game, the network got through 64% of the labyrinth on average, against 62% for the MPC. It completed the whole labyrinth in 2 runs, and the MPC in 3.',
       },
     ],
     comparisons: {
@@ -392,7 +400,7 @@ export const projects: Project[] = [
       },
       {
         heading: 'Drone state estimation',
-        text: 'I built the extended Kalman filter for a simulated Hector drone. The IMU drives the prediction of position and heading, and GPS, compass, barometer and sonar correct it. I corrected the measurement model that made the barometer bias estimate diverge. Adding the sonar cut the mean squared height error by about 90%, from 0.257 to 0.0243 m².',
+        text: 'I built the extended Kalman filter for a simulated Hector drone. The IMU drives the prediction of position and heading, and GPS, compass, barometer and sonar correct it. I corrected the measurement model that made the barometer bias estimate diverge. Adding the sonar cut the mean squared height error by about 90%, from 0.257 to 0.0243 m².',
       },
       {
         heading: 'Drone flight control',
@@ -445,7 +453,7 @@ export const degrees: Degree[] = [
           },
           {
             title: 'Semester project: robotic labyrinth game',
-            topics: 'Imitation learning in PyTorch that cuts the computing time per control input from 46 ms to 1 ms on the physical game.',
+            topics: 'Imitation learning in PyTorch that cuts the computing time per control input from 46 ms to 1 ms on the physical game.',
             links: [
               { label: 'Project page', href: '/projects/labyrinth/' },
               { label: 'Report', href: doc('Semester_Project_Brio_Labyrinth.pdf') },
@@ -551,7 +559,7 @@ export const degrees: Degree[] = [
           },
           {
             title: 'Focus project: Griffin aerial manipulator',
-            topics: 'Team lead for one year, from strategy and fundraising to system modelling and control allocation.',
+            topics: 'Team lead, from strategy and fundraising to system modelling and control allocation.',
             links: [
               { label: 'Project page', href: '/projects/griffin/' },
               { label: 'Best Paper certificate', href: doc('Best_Paper_Award_Certificate.pdf') },
