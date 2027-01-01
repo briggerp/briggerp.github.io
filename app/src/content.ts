@@ -97,7 +97,7 @@ export const achievements: { figure: string; source: string; text: string; href:
 
 export const roles: Role[] = [
   {
-    period: '2026 – Present',
+    period: 'Jun 2026 – Present',
     title: 'Forward Deployed Engineer',
     company: 'Assora AI',
     points: [
@@ -120,7 +120,7 @@ export const roles: Role[] = [
     ],
   },
   {
-    period: '2025 – 2026',
+    period: 'Apr 2025 – May 2026',
     title: 'Solution Engineer, Digital Interlocking',
     company: 'Siemens Mobility',
     points: [
@@ -139,7 +139,7 @@ export const roles: Role[] = [
     ],
   },
   {
-    period: '2024',
+    period: 'Dec 2024 – Feb 2025',
     title: 'Software Engineer Intern',
     company: 'getAbstract AG',
     points: [
@@ -180,7 +180,7 @@ export const otherRoles: OtherRole[] = [
     text: 'Planned helicopter missions and coordinated with pilots by radio in Aviation English.',
   },
   {
-    period: '2014 – 2022',
+    period: '2014 – 2024',
     title: 'Tennis Teacher',
     company: 'fb Tennisschule',
     text: 'Coached juniors, organised summer camps and ran a racket stringing service.',
