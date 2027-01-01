@@ -154,7 +154,7 @@ export const roles: Role[] = [
     ],
   },
   {
-    period: '2021',
+    period: 'Sep 2021 – Dec 2021',
     title: 'Robotics Intern',
     company: 'ROSEN Technology AG',
     points: [
