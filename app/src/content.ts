@@ -374,8 +374,8 @@ export const projects: Project[] = [
     year: '2022',
     context: 'National University of Singapore',
     summary:
-      'I implemented the C++ path planning that helped a real TurtleBot3 reach all of its goals in a maze. Our team of four also built its motion control, and the state estimation and control for a simulated drone.',
-    role: 'Path planning, in a team of four',
+      'I implemented two C++ parts in a team of four: the path planning that helped a real TurtleBot3 reach all of its goals in a maze, and the extended Kalman filter that estimates a simulated drone’s position from five sensors.',
+    role: 'Path planning and state estimation, in a team of four',
     stack: 'C++, ROS',
     image: {
       src: media('turtlebot.jpg'),
@@ -384,15 +384,19 @@ export const projects: Project[] = [
     sections: [
       {
         heading: 'Path planning',
-        text: 'I replaced the supplied Dijkstra planner with Theta*, which takes more direct routes by checking for a clear line of sight. If drift in the map places the goal in a blocked area, the planner works backwards from the goal, so the robot still gets a valid path.',
+        text: 'I replaced the supplied Dijkstra planner with Theta*, which takes more direct routes by checking for a clear line of sight. I also added backwards planning: if drift in the map places the goal in a blocked area, the planner starts from the goal instead, so the robot still gets a valid path.',
       },
       {
         heading: 'Motion control and lab test',
         text: 'As a team, we built a controller that drives both forwards and backwards and follows smooth spline trajectories. In the lab, the real TurtleBot3 reached all of its goals.',
       },
       {
-        heading: 'Simulated drone',
-        text: 'In the second project, our team built the state machine, trajectories and PID control for a simulated Hector drone. An extended Kalman filter fuses its IMU, GPS, compass, barometer and sonar into one position estimate. We also found and corrected the errors that made the estimates diverge.',
+        heading: 'Drone state estimation',
+        text: 'I built the extended Kalman filter for a simulated Hector drone. It fuses IMU, GPS, compass, barometer and sonar data into one estimate of position and heading. I corrected the measurement model that made the barometer bias estimate diverge. Adding the sonar cut the mean squared height error by about 90%, from 0.257 to 0.0243.',
+      },
+      {
+        heading: 'Drone flight control',
+        text: 'As a team, we built the state machine, trajectories and PID control. In simulation, the drone flies to the moving TurtleBot, on to its final goal and back to the start.',
       },
     ],
     videos: [
@@ -507,7 +511,7 @@ export const degrees: Degree[] = [
           {
             title: 'Autonomous Robot Systems',
             topics: 'State estimation, control theory, path planning and robot dynamics, in C++ and ROS.',
-            work: 'Implemented the path planning for a TurtleBot3, in a team of four. A second team project covered a simulated drone.',
+            work: 'In a team of four, implemented the path planning for a TurtleBot3 and the extended Kalman filter for a simulated drone.',
             links: [{ label: 'TurtleBot3 and drone project', href: '/projects/turtlebot/' }],
           },
           {
