@@ -60,9 +60,9 @@ const media = (file: string) => `/resources/media/${file}`;
 
 export const profile = {
   name: 'Philippe Brigger',
-  headline: 'I take AI and robotics from open problem to working system.',
+  headline: 'I build software for real robots and deliver AI to clients.',
   summary:
-    'Robotics engineer with an MSc from ETH Zurich, now delivering AI directly to clients as a Forward Deployed Engineer. I led the team behind an award-winning flying robot arm and ran a learned control policy on physical hardware with ROS2.',
+    'Robotics engineer with an MSc from ETH Zurich, now a Forward Deployed Engineer at Assora AI. I led the team behind an award-winning flying robot arm and ran a learned control policy on physical hardware with ROS2.',
   linkedin: 'https://www.linkedin.com/in/philippe-brigger',
   github: 'https://github.com/briggerp',
 };
@@ -72,13 +72,13 @@ export const achievements: { figure: string; source: string; text: string; href:
   {
     figure: 'End to end',
     source: 'Assora AI, today',
-    text: 'Own client projects from scoping meetings and strategy to tools in weekly use.',
+    text: 'I run projects for two clients, from the first scoping meeting to tools in weekly use.',
     href: '#experience',
   },
   {
     figure: 'In live operation',
     source: 'Siemens Mobility, 2025 – 2026',
-    text: 'Designed safety-critical interlocking software now running in a major Swiss train station.',
+    text: 'Designed safety-critical interlocking logic for station-specific situations, now running in a major Swiss train station.',
     href: '#experience',
   },
   {
@@ -103,7 +103,7 @@ export const roles: Role[] = [
     points: [
       {
         lead: 'End-to-end ownership',
-        text: 'Own client projects end to end, from scoping meetings and strategy to tools in weekly use.',
+        text: 'Run projects for two clients end to end, from the first scoping meeting to tools in weekly use.',
       },
       {
         lead: 'Forecasting and pricing',
@@ -126,7 +126,7 @@ export const roles: Role[] = [
     points: [
       {
         lead: 'Software in live operation',
-        text: 'Designed safety-critical interlocking software now running in a major Swiss train station.',
+        text: 'Designed safety-critical interlocking logic for station-specific situations, now running in a major Swiss train station.',
       },
       {
         lead: 'Full engineering cycle',
@@ -200,8 +200,8 @@ export const projects: Project[] = [
     year: '2021',
     context: 'ETH Zurich, Autonomous Systems Lab',
     summary:
-      'A flying robot arm that hovers in any orientation and can grasp objects in flight. I led the eight-person team that built it within a year, modelled the robot, tuned its motors and worked on its flight controller in C++ and ROS. The resulting paper won the Best Paper Award at ICUAS 2023.',
-    role: 'Team lead, system modelling, flight control, motor tuning, grasp planning',
+      'A flying robot arm that hovers in any orientation and can grasp objects in flight. I led the eight-person team that built it within a year, modelled the robot, worked out its control allocation and measured the thrust curves of its motors. The resulting paper won the Best Paper Award at ICUAS 2023.',
+    role: 'Team lead, system modelling, control allocation, motor tests, grasp planning',
     stack: 'C++, Python, ROS, OpenCV, Gazebo, CAD',
     image: {
       src: media('griffin-studio.webp'),
@@ -210,11 +210,11 @@ export const projects: Project[] = [
     sections: [
       {
         heading: 'The robot',
-        text: 'Most drones have to tilt to move sideways. Griffin’s tiltable propeller pairs let it fly in any pose, so it can approach an object from any direction. A parallel robot arm with adaptive fingers corrects the small position errors of the flying base while it grasps.',
+        text: 'Most drones have to tilt to move sideways. Griffin’s tiltable propeller pairs let it fly in any pose, so it can approach an object from any direction. A parallel robot arm with adaptive fingers corrects the small position errors of the flying base while it grasps. The robot hovers for about 10 minutes.',
       },
       {
         heading: 'My contribution',
-        text: 'I led the team and the project, including strategy, pitches and fundraising. On the technical side, I built the system model of the flying platform, mapped forces and torques on the real robot, tuned the motors and worked with the team on the PID flight controller in C++ and ROS.',
+        text: 'I led the team and the project, including strategy, pitches and fundraising. On the technical side, I built the system model of the flying platform and worked out its control allocation, which translates the forces and torques the controller asks for into commands for the propellers. I measured the thrust curves of the motors, tuned them, and worked with the team on the PID flight controller in C++ and ROS.',
       },
       {
         heading: 'Debugging the real robot',
@@ -247,7 +247,7 @@ export const projects: Project[] = [
     year: '2023',
     context: 'ETH Zurich, Institute for Dynamic Systems and Control',
     summary:
-      'I trained a neural network to imitate the model predictive controller (MPC) of a physical BRIO labyrinth. It reduces the computing time per control input from 46 ms to 1 ms, about 46 times faster, with similar average coverage of the maze (64% against 62%).',
+      'I trained a neural network to replace a model predictive controller (MPC) on a physical BRIO labyrinth. It computes each command in 1 ms instead of 46 ms, with similar average progress through the maze (64% against 62%).',
     role: 'Semester project',
     stack: 'PyTorch, Python, ROS2',
     image: {
@@ -265,7 +265,7 @@ export const projects: Project[] = [
       },
       {
         heading: 'Results',
-        text: 'The network needs 1 ms per control input, about 46 times faster than the MPC. Over fifteen runs on the physical game, its average progress through the labyrinth was similar. It completed the whole labyrinth in 13% of runs, against 20% for the MPC.',
+        text: 'The network computes each control input in 1 ms, well within the 18 ms between camera images. The MPC needs 46 ms on average. Over 15 runs each on the physical game, the network got through 64% of the labyrinth on average, against 62% for the MPC. It completed the whole labyrinth in 2 runs, and the MPC in 3.',
       },
     ],
     comparisons: {
@@ -279,7 +279,7 @@ export const projects: Project[] = [
           ],
         },
         {
-          title: 'Labyrinth completed, on average',
+          title: 'Average progress through the labyrinth',
           unit: '%',
           bars: [
             { label: 'MPC', value: 61.5 },
@@ -304,7 +304,7 @@ export const projects: Project[] = [
     year: '2024',
     context: 'ETH Zurich, Automatic Control Laboratory',
     summary:
-      'I developed a data-driven traffic light controller that adapts to current traffic. In simulated weekday traffic, it cut the average trip time by 60%, from 25 to 10 minutes.',
+      'I developed a data-driven traffic light controller that adapts to current traffic. In simulation, it cut the average weekday trip time by 60% against fixed light cycles, from 25 to 10 minutes.',
     role: 'Master’s thesis',
     stack: 'Python, MATLAB, DeePC, clustering',
     sections: [
@@ -392,7 +392,7 @@ export const projects: Project[] = [
       },
       {
         heading: 'Drone state estimation',
-        text: 'I built the extended Kalman filter for a simulated Hector drone. It fuses IMU, GPS, compass, barometer and sonar data into one estimate of position and heading. I corrected the measurement model that made the barometer bias estimate diverge. Adding the sonar cut the mean squared height error by about 90%, from 0.257 to 0.0243.',
+        text: 'I built the extended Kalman filter for a simulated Hector drone. The IMU drives the prediction of position and heading, and GPS, compass, barometer and sonar correct it. I corrected the measurement model that made the barometer bias estimate diverge. Adding the sonar cut the mean squared height error by about 90%, from 0.257 to 0.0243 m².',
       },
       {
         heading: 'Drone flight control',
@@ -445,7 +445,7 @@ export const degrees: Degree[] = [
           },
           {
             title: 'Semester project: robotic labyrinth game',
-            topics: 'Imitation learning in PyTorch that makes control of the physical game 46 times faster.',
+            topics: 'Imitation learning in PyTorch that cuts the computing time per control input from 46 ms to 1 ms on the physical game.',
             links: [
               { label: 'Project page', href: '/projects/labyrinth/' },
               { label: 'Report', href: doc('Semester_Project_Brio_Labyrinth.pdf') },
@@ -551,7 +551,7 @@ export const degrees: Degree[] = [
           },
           {
             title: 'Focus project: Griffin aerial manipulator',
-            topics: 'Team lead for one year, from strategy and fundraising to system modelling and flight control.',
+            topics: 'Team lead for one year, from strategy and fundraising to system modelling and control allocation.',
             links: [
               { label: 'Project page', href: '/projects/griffin/' },
               { label: 'Best Paper certificate', href: doc('Best_Paper_Award_Certificate.pdf') },
@@ -575,9 +575,11 @@ export const degrees: Degree[] = [
 ];
 
 export const skills: { area: string; items: string }[] = [
+  { area: 'Robotics', items: 'ROS, ROS2, Gazebo, sensor fusion (EKF), path planning, grasp planning, system identification' },
+  { area: 'Control', items: 'PID, MPC, admittance control, MATLAB/Simulink' },
+  { area: 'Hardware', items: 'CAN bus, ESP32, LabVIEW' },
+  { area: 'Software', items: 'C++, Python, SQL, Qt, Linux, Git, Docker, CI/CD' },
+  { area: 'AI', items: 'PyTorch, imitation learning, computer vision (OpenCV), reinforcement learning (coursework), AI agents' },
   { area: 'Delivery', items: 'Requirements scoping, testing and validation, client and project management, team leadership' },
-  { area: 'Software', items: 'C++, Python, SQL, MATLAB, LabVIEW, Qt, Linux, Git, Docker, CI/CD, HTTP APIs, ESP32' },
-  { area: 'Robotics', items: 'ROS, ROS2, Gazebo, Simulink, OpenCV, CAN bus, system identification, control theory, MPC, state estimation, path planning' },
-  { area: 'AI', items: 'Deep learning, PyTorch, imitation learning, reinforcement learning, computer vision, AI agents' },
   { area: 'Languages', items: 'English and German (native), Spanish and French (C1), Chinese (beginner)' },
 ];
